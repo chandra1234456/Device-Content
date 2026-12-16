@@ -1,17 +1,29 @@
-# Device Info
+<p align="center">
+  <img src="docs/play-store/feature-graphic-1024x500.png" alt="Device Info feature graphic" width="100%"/>
+</p>
 
-**Know your phone inside out.** Device Info is a fast, private Material 3 app that shows
-everything about your device, tests that its hardware works, and tells you at a glance whether
-it's healthy. No account and no server: everything stays on your phone.
+<p align="center">
+  <img src="docs/play-store/app-icon-512.png" alt="Device Info app icon" width="96"/>
+</p>
 
+<h1 align="center">Device Info</h1>
+
+<p align="center"><b>Know your phone inside out.</b><br/>
+A fast, private Material 3 app that shows everything about your device, tests that its hardware
+works, and tells you at a glance whether it's healthy. No account, no server: everything stays on your phone.</p>
+
+<p align="center">
 <a href='https://play.google.com/store/apps/details?id=com.chandra.practice.deviceinfo'>
 <img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height="80"/></a>
+</p>
 
-![Platform](https://img.shields.io/badge/platform-Android%208.1%2B-3DDC84?logo=android&logoColor=white)
-![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
-![Design](https://img.shields.io/badge/design-Material%203-6750A4)
-![Target SDK](https://img.shields.io/badge/target%20SDK-36-blue)
-![Privacy](https://img.shields.io/badge/data-stays%20on%20device-success)
+<p align="center">
+<img alt="Platform" src="https://img.shields.io/badge/platform-Android%208.1%2B-3DDC84?logo=android&logoColor=white"/>
+<img alt="UI" src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white"/>
+<img alt="Design" src="https://img.shields.io/badge/design-Material%203-6750A4"/>
+<img alt="Target SDK" src="https://img.shields.io/badge/target%20SDK-36-blue"/>
+<img alt="Privacy" src="https://img.shields.io/badge/data-stays%20on%20device-success"/>
+</p>
 
 ## Screenshots
 
@@ -43,7 +55,7 @@ it's healthy. No account and no server: everything stays on your phone.
   empty, loading and error states.
 
 - Full documentation (data shown, permissions, developer notes): **[docs/APP_DOCUMENTATION.md](docs/APP_DOCUMENTATION.md)**
-- Release history: [CHANGELOG.md](CHANGELOG.md). **Latest: 1.2.1** adds a Home and System Info redesign, tablet/foldable layouts, a Storage Analyzer fix, back-button fixes and smarter in-app updates.
+- Release history: [CHANGELOG.md](CHANGELOG.md). **Latest: 1.2.2**. 1.2.1 added a Home and System Info redesign, tablet/foldable layouts, a Storage Analyzer fix, back-button fixes and smarter in-app updates.
 
 ## Features
 
