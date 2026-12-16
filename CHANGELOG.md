@@ -4,6 +4,22 @@ All notable changes to Device Info are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions correspond to the
 `versionName` in `app/build.gradle.kts`.
 
+## [1.2.2]
+
+### Added
+- Redesigned intro screen with feature highlights.
+
+### Changed
+- App renamed to **Device Info** (in-app name, legal text and sharing).
+- Test screens (camera, flash, location, microphone, sensor, speaker, vibration) now scroll, so
+  they work in landscape, on small phones and with large fonts.
+- Upgraded to Android Gradle Plugin 9.5, Gradle 9.6, Kotlin 2.4 and Compose BOM 2026.09;
+  compileSdk 37 (target SDK stays 36).
+
+### Fixed
+- Invalid backup rules that failed release lint.
+- Deprecated edge-to-edge theme attributes removed.
+
 ## [1.2.1]
 
 ### Added
