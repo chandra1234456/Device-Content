@@ -1,5 +1,7 @@
 package com.chandra.practice.deviceinfo.ui.screens.diagnostics
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -81,6 +83,7 @@ fun LocationTestScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,

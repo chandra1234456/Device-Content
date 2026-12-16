@@ -1,6 +1,6 @@
-# Device Content
+# Device Info
 
-**Know your phone inside out.** Device Content is a fast, private Material 3 app that shows
+**Know your phone inside out.** Device Info is a fast, private Material 3 app that shows
 everything about your device, tests that its hardware works, and tells you at a glance whether
 it's healthy. No account and no server: everything stays on your phone.
 

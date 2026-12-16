@@ -8,13 +8,13 @@ private const val LAST_UPDATED = "August 29, 2026"
 private val TERMS_SECTIONS = listOf(
     LegalSection(
         heading = "1. Acceptance of Terms",
-        body = "By downloading, installing, or accessing Device Content, you agree to be bound by these Terms " +
+        body = "By downloading, installing, or accessing Device Info, you agree to be bound by these Terms " +
             "of Service. If you do not agree to all terms outlined herein, please discontinue use of the " +
             "application immediately.",
     ),
     LegalSection(
         heading = "2. Scope of Software Services",
-        body = "Device Content provides user-initiated hardware diagnostic tests (Display, Touch, Vibration, " +
+        body = "Device Info provides user-initiated hardware diagnostic tests (Display, Touch, Vibration, " +
             "Flash, Proximity, Speaker, Microphone, Camera, GPS, Wi-Fi), real-time battery analytics, sensor " +
             "exploration, performance benchmarks (CPU, RAM, Storage throughput), and MediaStore storage category " +
             "breakdowns. All information is inspected locally on your Android device.",
@@ -28,14 +28,14 @@ private val TERMS_SECTIONS = listOf(
     ),
     LegalSection(
         heading = "4. Diagnostic Disclaimer & No Professional Warranty",
-        body = "All diagnostic results (Pass, Fail, or Not Tested) and health scores provided by Device Content " +
+        body = "All diagnostic results (Pass, Fail, or Not Tested) and health scores provided by Device Info " +
             "are for personal informational purposes only. The app relies on hardware capabilities exposed " +
             "by your device manufacturer through standard Android APIs. Diagnostic results do not constitute " +
             "an official manufacturer warranty, certified repair diagnosis, or hardware guarantee.",
     ),
     LegalSection(
         heading = "5. Acceptable Use & Intellectual Property",
-        body = "You agree to use Device Content solely on devices you own or are authorized to operate, and " +
+        body = "You agree to use Device Info solely on devices you own or are authorized to operate, and " +
             "in compliance with applicable local laws. You may not decompile, reverse-engineer, modify, " +
             "or redistribute the application binary without prior permission.",
     ),

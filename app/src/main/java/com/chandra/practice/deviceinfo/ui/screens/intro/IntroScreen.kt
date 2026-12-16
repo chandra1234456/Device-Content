@@ -15,6 +15,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -34,7 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -92,7 +103,7 @@ fun IntroScreen(
                 fontWeight = FontWeight.ExtraBold,
             ),
         ) {
-            append("Information")
+            append("Info")
         }
     }
 
@@ -100,10 +111,11 @@ fun IntroScreen(
         modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Column(
             modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
                 .fillMaxWidth()
                 .graphicsLayer {
                     this.alpha = alpha
@@ -111,19 +123,25 @@ fun IntroScreen(
                 },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(24.dp))
             
-            Icon(
-                imageVector = Icons.Filled.Devices,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(88.dp)
+                    .size(112.dp)
                     .graphicsLayer {
                         scaleX = scale
                         scaleY = scale
-                    },
-            )
+                    }
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Devices,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(56.dp),
+                )
+            }
             
             Spacer(Modifier.height(16.dp))
             
@@ -139,16 +157,22 @@ fun IntroScreen(
             
             // One-line quote about application
             Text(
-                text = "“Empowering your phone with deep hardware insights & real-time health intelligence.”",
+                text = "Know your phone inside out — specs, health and diagnostics in one place.",
                 style = MaterialTheme.typography.bodyMedium,
-                fontStyle = FontStyle.Italic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 12.dp),
             )
             
-            Spacer(Modifier.height(36.dp))
-            
+            Spacer(Modifier.height(24.dp))
+
+            FeatureRow(Icons.Filled.Memory, "Full hardware details", "CPU, display, sensors, network and more")
+            FeatureRow(Icons.Filled.FavoriteBorder, "Device health score", "Battery, storage and diagnostic checks")
+            FeatureRow(Icons.Filled.Speed, "Benchmarks & tests", "Quick scan or guided hardware checkup")
+            FeatureRow(Icons.Filled.Lock, "Private by design", "Works offline, no telemetry collected")
+
+            Spacer(Modifier.height(24.dp))
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -184,6 +208,7 @@ fun IntroScreen(
             }
         }
 
+        Spacer(Modifier.height(12.dp))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -202,6 +227,34 @@ fun IntroScreen(
             ) {
                 Text("Exit")
             }
+        }
+    }
+}
+
+@Composable
+private fun FeatureRow(icon: ImageVector, title: String, subtitle: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(44.dp)
+                .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+        ) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+        Spacer(Modifier.width(16.dp))
+        Column {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

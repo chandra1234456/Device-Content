@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Device Content are documented here. Format follows
+All notable changes to Device Info are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions correspond to the
 `versionName` in `app/build.gradle.kts`.
 

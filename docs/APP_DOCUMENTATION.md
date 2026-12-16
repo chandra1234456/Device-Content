@@ -1,4 +1,4 @@
-# Device Content: Application Documentation
+# Device Info: Application Documentation
 
 Package `com.chandra.practice.deviceinfo` · minSdk 27 · targetSdk/compileSdk 36
 

@@ -177,7 +177,7 @@ fun HomeScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text(if (selectedTab == MainTab.HOME) "Device Content" else "System Info") },
+                title = { Text(if (selectedTab == MainTab.HOME) "Device Info" else "System Info") },
                 actions = {
                     if (selectedTab == MainTab.SYSTEM) {
                         IconButton(onClick = {

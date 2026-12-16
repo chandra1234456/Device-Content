@@ -129,7 +129,7 @@ fun SettingsScreen(
                 Row(verticalAlignment = Alignment.Top) {
                     Icon(Icons.Filled.PrivacyTip, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(
-                        text = "Device Content reads information directly from your device to display it. " +
+                        text = "Device Info reads information directly from your device to display it. " +
                             "Nothing is uploaded, tracked, or shared with anyone.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -228,7 +228,7 @@ private fun openPlayStore(context: Context) {
 }
 
 private fun shareApp(context: Context) {
-    val text = "Check out Device Content on the Play Store: " +
+    val text = "Check out Device Info on the Play Store: " +
         "https://play.google.com/store/apps/details?id=${context.packageName}"
     context.startActivity(
         Intent.createChooser(
@@ -236,7 +236,7 @@ private fun shareApp(context: Context) {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             },
-            "Share Device Content",
+            "Share Device Info",
         ),
     )
 }
@@ -248,7 +248,7 @@ private fun openUrl(context: Context, url: String) {
 private fun sendFeedbackEmail(context: Context) {
     val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
         putExtra(Intent.EXTRA_EMAIL, arrayOf("chandradev3660@gmail.com"))
-        putExtra(Intent.EXTRA_SUBJECT, "Device Content Feedback")
+        putExtra(Intent.EXTRA_SUBJECT, "Device Info Feedback")
     }
     try {
         context.startActivity(intent)

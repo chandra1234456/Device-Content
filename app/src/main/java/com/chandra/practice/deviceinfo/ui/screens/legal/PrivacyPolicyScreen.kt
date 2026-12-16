@@ -8,7 +8,7 @@ private const val LAST_UPDATED = "August 29, 2026"
 private val PRIVACY_SECTIONS = listOf(
     LegalSection(
         heading = "1. Overview & Commitment to Privacy",
-        body = "Device Content is an offline-first diagnostic and system information utility. " +
+        body = "Device Info is an offline-first diagnostic and system information utility. " +
             "We prioritize your privacy above all else. This app is designed to inspect hardware specs, " +
             "battery metrics, network performance, and system diagnostics locally on your device. " +
             "No personal information, device identifier, or telemetry is ever collected, transmitted, " +
@@ -37,7 +37,7 @@ private val PRIVACY_SECTIONS = listOf(
     ),
     LegalSection(
         heading = "4. Third-Party Services & Analytics",
-        body = "Device Content contains zero third-party tracking, advertising SDKs, or external user telemetry.\n\n" +
+        body = "Device Info contains zero third-party tracking, advertising SDKs, or external user telemetry.\n\n" +
             "• Google Play In-App Updates: The app utilizes Google Play Core APIs to notify you when a mandatory " +
             "or optional app update is available on the Google Play Store. These update checks are managed " +
             "securely by Google Play Services.\n" +
@@ -53,7 +53,7 @@ private val PRIVACY_SECTIONS = listOf(
     ),
     LegalSection(
         heading = "6. Children's Privacy",
-        body = "Device Content does not target children under the age of 13, nor does it collect any personal " +
+        body = "Device Info does not target children under the age of 13, nor does it collect any personal " +
             "identifiable information from any user of any age.",
     ),
     LegalSection(

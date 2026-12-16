@@ -46,7 +46,7 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
         debug {
-            // Optional: you can specify debug signing config here if needed
+            applicationIdSuffix = ".debug" // installs beside the Play build, so testing never wipes its data
         }
     }
 

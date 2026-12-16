@@ -1,5 +1,7 @@
 package com.chandra.practice.deviceinfo.ui.screens.diagnostics
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -107,6 +109,7 @@ fun SensorTestScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

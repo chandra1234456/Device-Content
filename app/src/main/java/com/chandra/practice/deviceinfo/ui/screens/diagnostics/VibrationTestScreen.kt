@@ -1,5 +1,7 @@
 package com.chandra.practice.deviceinfo.ui.screens.diagnostics
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -75,6 +77,7 @@ fun VibrationTestScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

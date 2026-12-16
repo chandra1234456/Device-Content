@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Device Content</string>
+    <string name="app_name">Device Info</string>
 
     <!-- Static app shortcuts (res/xml/shortcuts.xml) -->
     <string name="shortcut_battery_short">Battery</string>
