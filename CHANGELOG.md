@@ -8,15 +8,24 @@ All notable changes to Device Info are documented here. Format follows
 
 ### Added
 - Redesigned intro screen with feature highlights.
+- **Home-screen widget** (battery, RAM, storage) and a **Quick Settings tile**.
+- **Battery history** chart (level over time, peak temperature), stored only on the device.
+- **Share specs as an image** ("Made with Device Info") and **export a full JSON report**;
+  network details and identifiers are always left out.
+- **CPU details**: chipset name, 64/32-bit architecture and core clusters with max clock speeds.
+- **Camera details**: megapixels, max resolution, aperture, focal length, flash and OIS per camera.
+- **Display**: supported refresh rates, HDR and wide-colour-gamut support. **Root check** in CPU & Hardware.
+- **Touch test**: live multi-touch counter and a 15-second ghost-touch check.
 
 ### Changed
 - App renamed to **Device Info** (in-app name, legal text and sharing).
 - Test screens (camera, flash, location, microphone, sensor, speaker, vibration) now scroll, so
   they work in landscape, on small phones and with large fonts.
 - Upgraded to Android Gradle Plugin 9.5, Gradle 9.6, Kotlin 2.4 and Compose BOM 2026.09;
-  compileSdk 37 (target SDK stays 36).
+  compileSdk and target SDK 37.
 
 ### Fixed
+- Sharing a PDF saved in app storage failed because the FileProvider authority did not match the manifest.
 - Invalid backup rules that failed release lint.
 - Deprecated edge-to-edge theme attributes removed.
 

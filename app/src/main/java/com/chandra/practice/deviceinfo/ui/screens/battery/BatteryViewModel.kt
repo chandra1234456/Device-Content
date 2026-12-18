@@ -6,7 +6,11 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.chandra.practice.deviceinfo.data.model.BatteryDetails
 import com.chandra.practice.deviceinfo.data.model.BatterySample
+import com.chandra.practice.deviceinfo.data.repository.BatteryHistoryPoint
+import com.chandra.practice.deviceinfo.data.repository.BatteryHistoryStore
 import com.chandra.practice.deviceinfo.data.repository.DeviceInfoRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +36,7 @@ data class BatteryTestState(
 data class BatteryUiState(
     val details: BatteryDetails? = null,
     val test: BatteryTestState = BatteryTestState(),
+    val history: List<BatteryHistoryPoint> = emptyList(),
 )
 
 /**
@@ -39,7 +44,10 @@ data class BatteryUiState(
  * (started/stopped from the screen's lifecycle, not a background service) and, when a
  * "Battery Test" is running, records each poll as a sample to estimate charge/discharge rate.
  */
-class BatteryViewModel(private val repository: DeviceInfoRepository) : ViewModel() {
+class BatteryViewModel(
+    private val repository: DeviceInfoRepository,
+    private val historyStore: BatteryHistoryStore,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(BatteryUiState())
     val uiState: StateFlow<BatteryUiState> = _uiState.asStateFlow()
@@ -52,7 +60,11 @@ class BatteryViewModel(private val repository: DeviceInfoRepository) : ViewModel
         pollingJob = viewModelScope.launch {
             while (true) {
                 val details = repository.batteryDetails()
-                _uiState.update { it.copy(details = details) }
+                val history = withContext(Dispatchers.IO) {
+                    historyStore.record(details.percent, details.temperatureC, details.isCharging)
+                    historyStore.load()
+                }
+                _uiState.update { it.copy(details = details, history = history) }
                 if (_uiState.value.test.isRunning) {
                     recordSample(details.percent)
                 }
@@ -118,8 +130,8 @@ class BatteryViewModel(private val repository: DeviceInfoRepository) : ViewModel
         const val MIN_TEST_DURATION_MS = 60_000L
     }
 
-    class Factory(private val repository: DeviceInfoRepository) : ViewModelProvider.Factory {
+    class Factory(private val repository: DeviceInfoRepository, private val historyStore: BatteryHistoryStore) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T = BatteryViewModel(repository) as T
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = BatteryViewModel(repository, historyStore) as T
     }
 }

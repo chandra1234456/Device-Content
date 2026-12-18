@@ -251,7 +251,10 @@ class DeviceInfoRepository(private val context: Context) {
             item(c, "Scaled Density", String.format(Locale.getDefault(), "%.2f", metrics.scaledDensity)),
             item(c, "XDPI", String.format(Locale.getDefault(), "%.2f", metrics.xdpi)),
             item(c, "YDPI", String.format(Locale.getDefault(), "%.2f", metrics.ydpi)),
-            item(c, "Refresh Rate", "${display.refreshRate} Hz"),
+            item(c, "Refresh Rate", "${display.refreshRate.toInt()} Hz"),
+            item(c, "Supported Refresh Rates", display.supportedModes.map { it.refreshRate.toInt() }.distinct().sortedDescending().joinToString(", ") { "$it Hz" }),
+            item(c, "HDR", if (Build.VERSION.SDK_INT >= 26 && display.isHdr) "Supported" else "Not supported"),
+            item(c, "Wide Colour Gamut", if (Build.VERSION.SDK_INT >= 26 && display.isWideColorGamut) "Yes" else "No"),
             item(c, "Physical Size", screenSizeInInches(metrics)),
         )
     }
@@ -390,8 +393,14 @@ class DeviceInfoRepository(private val context: Context) {
             "Unknown"
         }
 
+        val chipset = if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL.isNotBlank() && Build.SOC_MODEL != Build.UNKNOWN) {
+            listOf(Build.SOC_MANUFACTURER, Build.SOC_MODEL).filter { it.isNotBlank() && it != Build.UNKNOWN }.joinToString(" ")
+        } else cpuInfo
         return listOf(
+            item(c, "Chipset", chipset),
+            item(c, "Architecture", if (Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()) "64-bit (${Build.SUPPORTED_ABIS.first()})" else "32-bit"),
             item(c, "Processor Cores", Runtime.getRuntime().availableProcessors().toString()),
+            item(c, "Core Clusters", coreClusters()),
             item(c, "CPU Info", cpuInfo),
             item(c, "Supported ABIs", abis),
             item(c, "Primary ABI", Build.SUPPORTED_ABIS.firstOrNull() ?: "Unknown"),
@@ -399,7 +408,29 @@ class DeviceInfoRepository(private val context: Context) {
             item(c, "Device", Build.DEVICE),
             item(c, "Board", Build.BOARD),
             item(c, "Product", Build.PRODUCT),
+            item(c, "Root Access", if (looksRooted()) "Possibly rooted" else "Not detected"),
         )
+    }
+
+    /** Heuristic only: checks for common su binaries and test-keys builds. */
+    private fun looksRooted(): Boolean =
+        Build.TAGS?.contains("test-keys") == true || listOf(
+            "/system/bin/su", "/system/xbin/su", "/sbin/su", "/system/sd/xbin/su", "/data/local/xbin/su", "/data/local/bin/su",
+        ).any { File(it).exists() }
+
+    /** Reads a per-core frequency in MHz from sysfs; null when the OS hides it (common on newer Android). */
+    private fun coreFreqMhz(core: Int, file: String): Int? = try {
+        File("/sys/devices/system/cpu/cpu$core/cpufreq/$file").readText().trim().toLong().let { (it / 1000).toInt() }
+    } catch (e: Exception) { null }
+
+    /** e.g. "1 x 3.3 GHz, 3 x 3.15 GHz, 4 x 2.27 GHz" grouped by max clock; a note if clocks are unreadable. */
+    private fun coreClusters(): String {
+        val cores = Runtime.getRuntime().availableProcessors()
+        val max = (0 until cores).map { coreFreqMhz(it, "cpuinfo_max_freq") }
+        if (max.all { it == null }) return "$cores cores (clock speeds hidden by this Android version)"
+        return max.filterNotNull().groupingBy { it }.eachCount().entries
+            .sortedByDescending { it.key }
+            .joinToString(", ") { "${it.value} x ${"%.2f".format(Locale.US, it.key / 1000f)} GHz" }
     }
 
     // ---- Sensors ----
@@ -449,12 +480,26 @@ class DeviceInfoRepository(private val context: Context) {
             val cameraIds = cameraManager.cameraIdList
             val result = mutableListOf(item(c, "Total Cameras", cameraIds.size.toString()))
             cameraIds.forEachIndexed { index, cameraId ->
-                val facing = when (cameraManager.getCameraCharacteristics(cameraId).get(CameraCharacteristics.LENS_FACING)) {
+                val ch = cameraManager.getCameraCharacteristics(cameraId)
+                val facing = when (ch.get(CameraCharacteristics.LENS_FACING)) {
                     CameraCharacteristics.LENS_FACING_FRONT -> "Front"
                     CameraCharacteristics.LENS_FACING_BACK -> "Back"
                     else -> "External"
                 }
-                result += item(c, "Camera $index", facing)
+                val px = ch.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE)
+                val mp = px?.let { "%.1f MP".format(Locale.US, it.width * it.height / 1_000_000f) }
+                val maxJpeg = ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+                    ?.getOutputSizes(android.graphics.ImageFormat.JPEG)?.maxByOrNull { it.width * it.height }
+                val aperture = ch.get(CameraCharacteristics.LENS_INFO_AVAILABLE_APERTURES)?.firstOrNull()?.let { "f/$it" }
+                val focal = ch.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull()?.let { "$it mm" }
+                val flash = if (ch.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true) "Yes" else "No"
+                val ois = ch.get(CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)
+                    ?.any { it == CameraCharacteristics.LENS_OPTICAL_STABILIZATION_MODE_ON } == true
+                val details = listOfNotNull(
+                    mp, maxJpeg?.let { "${it.width}x${it.height}" }, aperture, focal,
+                    "Flash: $flash", if (ois) "OIS" else null,
+                )
+                result += item(c, "Camera $index ($facing)", details.joinToString(" · "))
             }
             result
         } catch (e: Exception) {

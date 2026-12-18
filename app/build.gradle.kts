@@ -19,7 +19,7 @@ android {
     defaultConfig {
         applicationId = "com.chandra.practice.deviceinfo"
         minSdk = 27
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 9
         versionName = "1.2.3"
 

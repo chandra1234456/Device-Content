@@ -1,5 +1,11 @@
 package com.chandra.practice.deviceinfo.ui.screens.battery
 
+import com.chandra.practice.deviceinfo.data.repository.BatteryHistoryPoint
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,6 +96,8 @@ fun BatteryScreen(
                 StatusPill(details)
                 Spacer(Modifier.height(20.dp))
                 BatteryStatsCard(details)
+                Spacer(Modifier.height(16.dp))
+                BatteryHistoryCard(state.history)
                 Spacer(Modifier.height(16.dp))
                 BatteryTestCard(
                     test = state.test,
@@ -273,3 +281,50 @@ private fun formatElapsed(ms: Long): String {
 
 private fun formatMinutes(minutes: Int): String =
     if (minutes >= 60) "${minutes / 60} h ${minutes % 60} min" else "$minutes min"
+
+@Composable
+private fun BatteryHistoryCard(history: List<BatteryHistoryPoint>) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(20.dp),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Battery history", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
+            if (history.size < 3) {
+                Text(
+                    "Collecting data. Open this screen now and then (or add the widget) and a chart of your charge level and temperature will build up here. Stored only on this device.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                return@Column
+            }
+            val spanH = (history.last().timeMs - history.first().timeMs) / 3_600_000f
+            val maxTemp = history.maxOf { it.tempC }
+            Text(
+                "Last ${if (spanH < 48) "%.0f hours".format(Locale.US, spanH.coerceAtLeast(1f)) else "%.0f days".format(Locale.US, spanH / 24f)}" +
+                    " · peak temperature ${"%.1f".format(Locale.US, maxTemp)} °C",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            val line = MaterialTheme.colorScheme.primary
+            val grid = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+            Canvas(modifier = Modifier.fillMaxWidth().height(140.dp)) {
+                listOf(0f, 0.5f, 1f).forEach { f ->
+                    drawLine(grid, Offset(0f, size.height * f), Offset(size.width, size.height * f), 1.5f)
+                }
+                val t0 = history.first().timeMs
+                val dt = (history.last().timeMs - t0).coerceAtLeast(1L).toFloat()
+                val path = Path()
+                history.forEachIndexed { i, pt ->
+                    val x = (pt.timeMs - t0) / dt * size.width
+                    val y = size.height * (1f - pt.percent / 100f)
+                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, line, style = Stroke(width = 5f, cap = StrokeCap.Round))
+            }
+        }
+    }
+}

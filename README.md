@@ -6,7 +6,7 @@
   <img src="docs/play-store/app-icon-512.png" alt="Device Info app icon" width="96"/>
 </p>
 
-<h1 align="center">Device Info</h1>
+<h1 align="center">Device Info – Specs &amp; Tests</h1>
 
 <p align="center"><b>Know your phone inside out.</b><br/>
 A fast, private Material 3 app that shows everything about your device, tests that its hardware
@@ -21,7 +21,7 @@ works, and tells you at a glance whether it's healthy. No account, no server: ev
 <img alt="Platform" src="https://img.shields.io/badge/platform-Android%208.1%2B-3DDC84?logo=android&logoColor=white"/>
 <img alt="UI" src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white"/>
 <img alt="Design" src="https://img.shields.io/badge/design-Material%203-6750A4"/>
-<img alt="Target SDK" src="https://img.shields.io/badge/target%20SDK-36-blue"/>
+<img alt="Target SDK" src="https://img.shields.io/badge/target%20SDK-37-blue"/>
 <img alt="Privacy" src="https://img.shields.io/badge/data-stays%20on%20device-success"/>
 </p>
 
@@ -63,7 +63,9 @@ works, and tells you at a glance whether it's healthy. No account, no server: ev
 |---|---|
 | **Home** | Device hero card, health score, quick stats (RAM, storage, battery, CPU, network) and shortcuts to every tool. |
 | **System info** | Ten searchable categories: Build & OS, Battery, Display, Memory & Storage, CPU & Hardware, Sensors, Camera, Network, App Info, Locale. Copy single values, share a category as text, or export it as PDF. |
-| **Battery** | Level, health, temperature, voltage, charging state and technology. |
+| **Battery** | Level, health, temperature, voltage, charging state, a history chart and a charge-rate test. |
+| **Widget & tile** | Home-screen widget (battery, RAM, storage) and a Quick Settings tile. |
+| **Share & export** | Share specs as an image, a PDF or text, or export a JSON report (no network details or IDs). |
 | **Monitor** | Live CPU and memory sparklines. |
 | **Network analyzer** | Connection type, Wi-Fi and IP details. |
 | **Sensor explorer** | Live readings from every sensor on the device. |

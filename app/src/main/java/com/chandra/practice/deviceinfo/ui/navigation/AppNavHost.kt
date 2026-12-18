@@ -155,7 +155,7 @@ fun AppNavHost(
         composable(Routes.BATTERY) {
             BatteryScreen(
                 onBack = { navController.safePop() },
-                viewModel = viewModel(factory = BatteryViewModel.Factory(appContainer.deviceInfoRepository)),
+                viewModel = viewModel(factory = BatteryViewModel.Factory(appContainer.deviceInfoRepository, appContainer.batteryHistoryStore)),
             )
         }
         composable(Routes.MONITOR) {
@@ -168,17 +168,7 @@ fun AppNavHost(
             DiagnosticsScreen(
                 onBack = { navController.safePop() },
                 onOpenTest = { testId ->
-                    val route = when (testId) {
-                        DiagnosticTestId.TOUCH -> Routes.TOUCH_TEST
-                        DiagnosticTestId.VIBRATION -> Routes.VIBRATION_TEST
-                        DiagnosticTestId.FLASH -> Routes.FLASH_TEST
-                        DiagnosticTestId.DISPLAY -> Routes.DISPLAY_TEST
-                        DiagnosticTestId.SPEAKER -> Routes.SPEAKER_TEST
-                        DiagnosticTestId.MICROPHONE -> Routes.MIC_TEST
-                        DiagnosticTestId.CAMERA -> Routes.CAMERA_TEST
-                        DiagnosticTestId.GPS -> Routes.LOCATION_TEST
-                        else -> Routes.sensorTest(testId)
-                    }
+                    val route = testRoute(testId)
                     navController.navigate(route)
                 },
                 onOpenCheckup = { navController.navigate(Routes.PHONE_CHECKUP) },
@@ -249,6 +239,7 @@ fun AppNavHost(
             com.chandra.practice.deviceinfo.ui.screens.diagnostics.PhoneCheckupScreen(
                 tests = diagState.tests,
                 onRunAutoChecks = { diagViewModel.runAutomaticChecks() },
+                onOpenTest = { navController.navigate(testRoute(it)) },
                 onBack = { navController.safePop() },
             )
         }
@@ -342,4 +333,16 @@ fun AppNavHost(
  */
 private fun NavController.safePop() {
     if (currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) popBackStack()
+}
+
+private fun testRoute(testId: DiagnosticTestId): String = when (testId) {
+    DiagnosticTestId.TOUCH -> Routes.TOUCH_TEST
+    DiagnosticTestId.VIBRATION -> Routes.VIBRATION_TEST
+    DiagnosticTestId.FLASH -> Routes.FLASH_TEST
+    DiagnosticTestId.DISPLAY -> Routes.DISPLAY_TEST
+    DiagnosticTestId.SPEAKER -> Routes.SPEAKER_TEST
+    DiagnosticTestId.MICROPHONE -> Routes.MIC_TEST
+    DiagnosticTestId.CAMERA -> Routes.CAMERA_TEST
+    DiagnosticTestId.GPS -> Routes.LOCATION_TEST
+    else -> Routes.sensorTest(testId)
 }

@@ -52,7 +52,7 @@ object PdfReportExporter {
     private fun buildFileName(categoryTitle: String): String {
         val safeCategory = categoryTitle.replace(Regex("[^A-Za-z0-9]+"), "_").trim('_')
         val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        return "DeviceContent_${safeCategory}_$timestamp.pdf"
+        return "DeviceInfo_${safeCategory}_$timestamp.pdf"
     }
 
     private fun renderPages(

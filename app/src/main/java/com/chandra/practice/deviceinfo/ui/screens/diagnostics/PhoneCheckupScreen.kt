@@ -1,5 +1,8 @@
 package com.chandra.practice.deviceinfo.ui.screens.diagnostics
 
+import kotlinx.coroutines.launch
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,6 +52,7 @@ import com.chandra.practice.deviceinfo.data.model.DiagnosticTest
 fun PhoneCheckupScreen(
     tests: List<DiagnosticTest>,
     onRunAutoChecks: () -> Unit,
+    onOpenTest: (DiagnosticTestId) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -76,7 +80,7 @@ fun PhoneCheckupScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Phone Checkup Flow") },
+                title = { Text("Used Phone Checkup") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -108,12 +112,12 @@ fun PhoneCheckupScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "One-Button Diagnostic Sweep",
+                        text = "Buying or selling a used phone?",
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Run automated checks across all hardware sensors and diagnostic modules in a single pass.",
+                        text = "Run the automatic checks in one tap, then tap any row below to test it by hand (touch, display, speaker, camera...). You get a pass/fail verdict you can share.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -124,7 +128,7 @@ fun PhoneCheckupScreen(
                             modifier = Modifier.fillMaxWidth().height(8.dp),
                         )
                         Spacer(Modifier.height(8.dp))
-                        Text("Testing sensors...", style = MaterialTheme.typography.bodySmall)
+                        Text("Checking hardware...", style = MaterialTheme.typography.bodySmall)
                     } else {
                         Button(
                             onClick = { startCheckup() },
@@ -136,8 +140,10 @@ fun PhoneCheckupScreen(
                 }
             }
 
+            VerdictCard(tests)
+            Spacer(Modifier.height(12.dp))
             Text(
-                text = "Diagnostic Status Summary",
+                text = "Checklist (tap a row to test)",
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.align(Alignment.Start).padding(bottom = 8.dp),
             )
@@ -148,7 +154,7 @@ fun PhoneCheckupScreen(
                 items(tests) { test ->
                     val id = test.id
                     val result = test.result
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    Card(modifier = Modifier.fillMaxWidth(), onClick = { onOpenTest(id) }) {
                         Row(
                             modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -168,6 +174,54 @@ fun PhoneCheckupScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VerdictCard(tests: List<DiagnosticTest>) {
+    val passed = tests.count { it.result == DiagnosticResult.PASS }
+    val failed = tests.filter { it.result == DiagnosticResult.FAIL }
+    val untested = tests.count { it.result == DiagnosticResult.NOT_TESTED }
+    val (headline, container) = when {
+        failed.isNotEmpty() -> "${failed.size} problem${if (failed.size > 1) "s" else ""} found" to MaterialTheme.colorScheme.errorContainer
+        untested == 0 -> "All ${tests.size} checks passed" to MaterialTheme.colorScheme.primaryContainer
+        else -> "$untested of ${tests.size} checks still to do" to MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    Card(modifier = Modifier.fillMaxWidth(), colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = container)) {
+        Column(Modifier.padding(16.dp)) {
+            Text(headline, style = MaterialTheme.typography.titleMedium)
+            Text(
+                "$passed passed · ${failed.size} failed · $untested not tested",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = {
+                scope.launch {
+                    runCatching {
+                        com.chandra.practice.deviceinfo.data.export.ReportSharer.shareCheckupImage(
+                            context, context.getString(com.chandra.practice.deviceinfo.R.string.app_name), headline, tests,
+                        )
+                    }.onFailure { android.widget.Toast.makeText(context, "Couldn't create the image", android.widget.Toast.LENGTH_SHORT).show() }
+                }
+            }) { Text("Share as image") }
+            androidx.compose.material3.OutlinedButton(onClick = {
+                val body = buildString {
+                    append("Phone checkup: $headline\n")
+                    tests.forEach { append("- ${it.id.title}: ${when (it.result) {
+                        DiagnosticResult.PASS -> "Pass"
+                        DiagnosticResult.FAIL -> "FAIL"
+                        DiagnosticResult.NOT_TESTED -> "Not tested"
+                    }}\n") }
+                    append("\nMade with Device Info")
+                }
+                val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, body) }
+                context.startActivity(Intent.createChooser(send, "Share checkup result"))
+            }) { Text("Share as text") }
             }
         }
     }

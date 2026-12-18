@@ -1,6 +1,6 @@
 # Device Info: Application Documentation
 
-Package `com.chandra.practice.deviceinfo` · minSdk 27 · targetSdk/compileSdk 36
+Package `com.chandra.practice.deviceinfo` · minSdk 27 · targetSdk/compileSdk 37
 
 ## 1. What the app is
 

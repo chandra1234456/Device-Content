@@ -2,6 +2,9 @@
 
 package com.chandra.practice.deviceinfo.ui.screens.home
 
+import com.chandra.practice.deviceinfo.data.export.ReportSharer
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -180,21 +183,51 @@ fun HomeScreen(
                 title = { Text(if (selectedTab == MainTab.HOME) "Device Info" else "System Info") },
                 actions = {
                     if (selectedTab == MainTab.SYSTEM) {
-                        IconButton(onClick = {
-                            val (title, items) = viewModel.currentExportData()
-                            if (items.isEmpty()) {
-                                Toast.makeText(context, "Nothing to share yet", Toast.LENGTH_SHORT).show()
-                            } else {
-                                val body = items.joinToString("\n", prefix = "$title\n\n") { "${it.label}: ${it.value}" }
-                                val send = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_SUBJECT, "$appName - $title")
-                                    putExtra(Intent.EXTRA_TEXT, body)
-                                }
-                                context.startActivity(Intent.createChooser(send, "Share $title"))
+                        var shareMenu by remember { mutableStateOf(false) }
+                        Box {
+                            IconButton(onClick = { shareMenu = true }) {
+                                Icon(Icons.Filled.Share, contentDescription = "Share ${state.selectedCategory.title}")
                             }
-                        }) {
-                            Icon(Icons.Filled.Share, contentDescription = "Share ${state.selectedCategory.title}")
+                            DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
+                                DropdownMenuItem(
+                                    text = { Text("Share this category as text") },
+                                    onClick = {
+                                        shareMenu = false
+                                        val (title, items) = viewModel.currentExportData()
+                                        if (items.isEmpty()) {
+                                            Toast.makeText(context, "Nothing to share yet", Toast.LENGTH_SHORT).show()
+                                        } else {
+                                            val body = items.joinToString("\n", prefix = "$title\n\n") { "${it.label}: ${it.value}" }
+                                            val send = Intent(Intent.ACTION_SEND).apply {
+                                                type = "text/plain"
+                                                putExtra(Intent.EXTRA_SUBJECT, "$appName - $title")
+                                                putExtra(Intent.EXTRA_TEXT, body)
+                                            }
+                                            context.startActivity(Intent.createChooser(send, "Share $title"))
+                                        }
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Share specs as image") },
+                                    onClick = {
+                                        shareMenu = false
+                                        coroutineScope.launch {
+                                            runCatching { ReportSharer.shareImage(context, appName, viewModel.fullReport()) }
+                                                .onFailure { Toast.makeText(context, "Couldn't create the image", Toast.LENGTH_SHORT).show() }
+                                        }
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Export full report (JSON)") },
+                                    onClick = {
+                                        shareMenu = false
+                                        coroutineScope.launch {
+                                            runCatching { ReportSharer.shareJson(context, appName, viewModel.fullReport()) }
+                                                .onFailure { Toast.makeText(context, "Couldn't export the report", Toast.LENGTH_SHORT).show() }
+                                        }
+                                    },
+                                )
+                            }
                         }
                     }
                     IconButton(onClick = onOpenSettings) {

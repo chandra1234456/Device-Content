@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <LinearLayout style="@style/WidgetColumn">
+        <TextView android:id="@+id/battery_value" style="@style/WidgetValue" />
+        <ProgressBar android:id="@+id/battery_bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="6dp" android:max="100" />
+        <TextView android:text="@string/widget_battery" style="@style/WidgetLabel" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/WidgetColumn">
+        <TextView android:id="@+id/ram_value" style="@style/WidgetValue" />
+        <ProgressBar android:id="@+id/ram_bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="6dp" android:max="100" />
+        <TextView android:text="@string/widget_ram" style="@style/WidgetLabel" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/WidgetColumn">
+        <TextView android:id="@+id/storage_value" style="@style/WidgetValue" />
+        <ProgressBar android:id="@+id/storage_bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="6dp" android:max="100" />
+        <TextView android:text="@string/widget_storage" style="@style/WidgetLabel" />
+    </LinearLayout>
+</LinearLayout>

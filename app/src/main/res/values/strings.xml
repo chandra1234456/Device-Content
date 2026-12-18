@@ -8,4 +8,9 @@
     <string name="shortcut_storage_long">Memory &amp; storage</string>
     <string name="shortcut_network_short">Network</string>
     <string name="shortcut_network_long">Network info</string>
+    <string name="widget_battery">Battery</string>
+    <string name="widget_ram">RAM used</string>
+    <string name="widget_storage">Storage used</string>
+    <string name="widget_description">Battery, RAM and storage at a glance</string>
+    <string name="tile_label">Device Info</string>
 </resources>

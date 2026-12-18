@@ -52,6 +52,10 @@ class HomeViewModel(
         return state.selectedCategory.title to (state.content as? CategoryContent.Success)?.items.orEmpty()
     }
 
+    /** Every category, for the image and JSON reports. */
+    suspend fun fullReport(): Map<InfoCategory, List<DeviceInfoItem>> =
+        InfoCategory.entries.associateWith { runCatching { repository.getCategoryInfo(it) }.getOrDefault(emptyList()) }
+
     private suspend fun loadCategory(category: InfoCategory) {
         val result = runCatching { repository.getCategoryInfo(category) }
         _uiState.update { state ->
